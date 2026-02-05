@@ -17,7 +17,6 @@ use MediaWiki\Hook\AfterBuildFeedLinksHook;
 use MediaWiki\Hook\BeforeInitializeHook;
 use MediaWiki\Hook\BeforePageDisplayHook;
 use MediaWiki\Hook\BeforePageRedirectHook;
-use MediaWiki\Hook\GetCacheVaryCookiesHook;
 use MediaWiki\Hook\LoginFormValidErrorMessagesHook;
 use MediaWiki\Hook\MakeGlobalVariablesScriptHook;
 use MediaWiki\Hook\ManualLogEntryBeforePublishHook;
@@ -73,7 +72,8 @@ class MobileFrontendHooks implements
 	SkinAddFooterLinksHook,
 	BeforePageRedirectHook,
 	DifferenceEngineViewHeaderHook,
-	GetCacheVaryCookiesHook,
+	// Telepedia Change - don't vary on cookie for mobile
+	//GetCacheVaryCookiesHook,
 	SpecialPage_initListHook,
 	ListDefinedTagsHook,
 	ChangeTagsListActiveHook,
@@ -545,7 +545,7 @@ class MobileFrontendHooks implements
 	 * @param OutputPage $out
 	 * @param array &$cookies array of cookies name, add a value to it
 	 *                        if you want to add a cookie that have to vary cache options
-	 */
+
 	public function onGetCacheVaryCookies( $out, &$cookies ) {
 		$context = MediaWikiServices::getInstance()->getService( 'MobileFrontend.Context' );
 		$mobileUrlTemplate = $context->getMobileUrlTemplate();
@@ -560,6 +560,7 @@ class MobileFrontendHooks implements
 			$cookies[] = MobileContext::OPTIN_COOKIE_NAME;
 		}
 	}
+	 **/
 
 	/**
 	 * Generate config for usage inside MobileFrontend
